@@ -1,0 +1,24 @@
+# --- Секреты ---
+.env
+
+# --- Виртуальное окружение ---
+venv/
+.venv/
+env/
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.egg-info/
+
+# --- Артефакты работы скрипта ---
+logs/
+reports/
+
+# --- IDE / OS ---
+.vscode/
+.DS_Store
+Thumbs.db

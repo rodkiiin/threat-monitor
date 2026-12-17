@@ -1,0 +1,50 @@
+# ============================================================
+# Основной конфиг приложения (не скрытый, коммитится в репо).
+# Ключи и токены — в .env (см. .env.example).
+# Значения можно переопределить через аргументы командной строки.
+# ============================================================
+
+# --- Пути ---
+paths:
+  logs: "data/suricata/eve.json"      # входной файл Suricata EVE JSON
+  reports_dir: "reports"              # куда сохраняем .json/.csv и .png
+  log_file: "logs/app.log"            # файл журнала работы скрипта
+
+# --- Формат отчёта ---
+report:
+  format: "json"                      # json | csv
+
+# --- Пороги детекта (анализ) ---
+thresholds:
+  cvss: 7.0                           # минимальный CVSS уязвимости, чтобы считать значимой
+  vt_suspicious: 3                    # сколько детектов VT считать «опасным IP»
+  dns_frequency: 20                   # DNS-запросов с одного IP → аномалия
+  alert_frequency: 5                  # alert'ов с одного src_ip → аномалия
+  dns_name_length: 50                 # длина DNS-имени (символов) → подозрение на туннель
+
+# --- Веса формулы risk score (Блок А) ---
+# risk = w_cvss * norm_cvss + w_vt * norm_vt + w_freq * norm_freq
+# Сумма весов должна быть = 1.0
+risk_weights:
+  cvss: 0.4
+  vt: 0.4
+  freq: 0.2
+
+# --- Границы уровней риска (0–100) ---
+# score <  medium_from   → low
+# score <  high_from     → medium
+# score <  critical_from → high
+# иначе                  → critical
+risk_levels:
+  medium_from: 25
+  high_from: 50
+  critical_from: 75
+
+# --- Сетевые параметры ---
+network:
+  timeout: 10                         # таймаут запросов к API, сек
+  vt_rate_limit_pause: 15             # пауза между запросами к VT, сек (бесплатно: 4/мин)
+
+# --- Логирование ---
+logging:
+  level: "INFO"                       # DEBUG | INFO | WARNING | ERROR
