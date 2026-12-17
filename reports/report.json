@@ -1,0 +1,113 @@
+[
+  {
+    "dns_count": 0,
+    "alert_count": 7,
+    "max_severity": 1,
+    "max_dns_name_length": 0,
+    "bytes_toserver": 18200,
+    "correlated": false,
+    "shared_flow_ids": [],
+    "top_signature": "ET SCAN Suspicious inbound to mySQL port 3306",
+    "src_ip": "192.168.1.66",
+    "threat_types": [
+      "scanner",
+      "critical_alert"
+    ],
+    "threat_type": "scanner+critical_alert",
+    "vt_detections": 9,
+    "vt_error": null,
+    "vt_checked": true,
+    "vt_is_mock": true,
+    "as_owner": "OVH SAS",
+    "country": "SG",
+    "max_cvss": 6.6,
+    "vulners_error": null,
+    "vulners_status": "found",
+    "cve_list": [
+      "CVE-2024-0292"
+    ],
+    "vulners_is_mock": true,
+    "cvss_significant": false,
+    "risk_score": 75.56,
+    "risk_level": "critical",
+    "response_taken": "blocked_and_notified",
+    "tg_sent": false,
+    "blocked": true
+  },
+  {
+    "dns_count": 30,
+    "alert_count": 1,
+    "max_severity": 1,
+    "max_dns_name_length": 64,
+    "bytes_toserver": 3536402,
+    "correlated": true,
+    "shared_flow_ids": [
+      127906173313135
+    ],
+    "top_signature": "ET EXPLOIT Apache log4j Remote Code Execution (CVE-2021-44228)",
+    "src_ip": "185.220.101.1",
+    "threat_types": [
+      "dns_flood",
+      "critical_alert",
+      "long_dns_name",
+      "correlated"
+    ],
+    "threat_type": "dns_flood+critical_alert+long_dns_name+correlated",
+    "vt_detections": 3,
+    "vt_error": null,
+    "vt_checked": true,
+    "vt_is_mock": true,
+    "as_owner": "AMAZON-02",
+    "country": "DE",
+    "max_cvss": 9.7,
+    "vulners_error": null,
+    "vulners_status": "found",
+    "cve_list": [
+      "CVE-2024-0519"
+    ],
+    "vulners_is_mock": true,
+    "cvss_significant": true,
+    "risk_score": 60.8,
+    "risk_level": "high",
+    "response_taken": "notified",
+    "tg_sent": false,
+    "blocked": false
+  },
+  {
+    "dns_count": 0,
+    "alert_count": 1,
+    "max_severity": 1,
+    "max_dns_name_length": 0,
+    "bytes_toserver": 52800,
+    "correlated": true,
+    "shared_flow_ids": [
+      614306938061774
+    ],
+    "top_signature": "ET TROJAN Possible C2 Beacon",
+    "src_ip": "192.168.1.77",
+    "threat_types": [
+      "critical_alert",
+      "correlated"
+    ],
+    "threat_type": "critical_alert+correlated",
+    "vt_detections": 7,
+    "vt_error": null,
+    "vt_checked": true,
+    "vt_is_mock": true,
+    "as_owner": "AMAZON-02",
+    "country": "GB",
+    "max_cvss": 9.7,
+    "vulners_error": null,
+    "vulners_status": "found",
+    "cve_list": [
+      "CVE-2024-4365"
+    ],
+    "vulners_is_mock": true,
+    "cvss_significant": true,
+    "risk_score": 68.13,
+    "risk_level": "high",
+    "response_taken": "notified",
+    "tg_sent": false,
+    "blocked": false
+  }
+]

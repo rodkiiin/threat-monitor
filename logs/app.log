@@ -1,0 +1,67 @@
+2026-12-17 22:48:13 | INFO    | __main__ | Запуск threat-monitor
+2026-12-17 22:48:13 | INFO    | __main__ | Конфиг: config/config.yaml
+2026-12-17 22:48:13 | INFO    | __main__ | Логи Suricata: data/suricata/eve.json
+2026-12-17 22:48:13 | INFO    | __main__ | Порог CVSS: 7.0
+2026-12-17 22:48:13 | INFO    | __main__ | Mock-режим внешних интеграций: True
+2026-12-17 22:48:13 | INFO    | src.sources.suricata_source | Прочитано data/suricata/eve.json: строк 103, событий 103, пропущено 0
+2026-12-17 22:48:13 | INFO    | src.sources.suricata_source | Распределение по типам: dns=70, alert=24, flow=9
+2026-12-17 22:48:13 | INFO    | src.analysis | Найдено кандидатов в угрозы: 3
+2026-12-17 22:48:13 | INFO    | __main__ | Анализ завершён: IP=9, кандидатов=3
+2026-12-17 22:48:13 | DEBUG   | src.sources.virustotal_source | VT: mock-режим для IP 192.168.1.66
+2026-12-17 22:48:13 | DEBUG   | src.sources.vulners_source | Vulners: принудительный mock-режим
+2026-12-17 22:48:13 | INFO    | src.analysis | Обогащён IP 192.168.1.66: threat_type=scanner+critical_alert, risk_score=75.56, level=critical, cvss=6.6 (significant=False)
+2026-12-17 22:48:13 | DEBUG   | src.sources.virustotal_source | VT: mock-режим для IP 192.168.1.77
+2026-12-17 22:48:13 | DEBUG   | src.sources.vulners_source | Vulners: принудительный mock-режим
+2026-12-17 22:48:13 | INFO    | src.analysis | Обогащён IP 192.168.1.77: threat_type=critical_alert+correlated, risk_score=68.13, level=high, cvss=9.7 (significant=True)
+2026-12-17 22:48:13 | DEBUG   | src.sources.virustotal_source | VT: mock-режим для IP 185.220.101.1
+2026-12-17 22:48:13 | DEBUG   | src.sources.vulners_source | Vulners: принудительный mock-режим
+2026-12-17 22:48:13 | INFO    | src.analysis | Обогащён IP 185.220.101.1: threat_type=dns_flood+critical_alert+long_dns_name+correlated, risk_score=60.80, level=high, cvss=9.7 (significant=True)
+2026-12-17 22:48:13 | WARNING | src.response | КРИТИЧЕСКАЯ УГРОЗА: IP 192.168.1.66, score=75.56, тип=scanner+critical_alert
+2026-12-17 22:48:13 | WARNING | src.response | Имитация блокировки IP 192.168.1.66 (score=75.56)
+2026-12-17 22:48:13 | WARNING | src.response | ВЫСОКАЯ УГРОЗА: IP 192.168.1.77, score=68.13, тип=critical_alert+correlated
+2026-12-17 22:48:13 | WARNING | src.response | ВЫСОКАЯ УГРОЗА: IP 185.220.101.1, score=60.80, тип=dns_flood+critical_alert+long_dns_name+correlated
+2026-12-17 22:48:13 | INFO    | src.report | Отчёт сохранён: reports\report.json (записей: 3)
+2026-12-17 22:48:13 | INFO    | src.report | График сохранён: reports\top_ips.png
+2026-12-17 22:48:13 | INFO    | src.report | График сохранён: reports\risk_levels.png
+2026-12-17 22:48:13 | INFO    | __main__ | Итог: угроз=3, отчёт=reports\report.json, графиков=2
+2026-12-17 22:48:18 | INFO    | __main__ | Запуск threat-monitor
+2026-12-17 22:48:18 | INFO    | __main__ | Конфиг: config/config.yaml
+2026-12-17 22:48:18 | INFO    | __main__ | Логи Suricata: data/suricata/eve.json
+2026-12-17 22:48:18 | INFO    | __main__ | Порог CVSS: 7.0
+2026-12-17 22:48:18 | INFO    | __main__ | Mock-режим внешних интеграций: False
+2026-12-17 22:48:18 | INFO    | src.sources.suricata_source | Прочитано data/suricata/eve.json: строк 103, событий 103, пропущено 0
+2026-12-17 22:48:18 | INFO    | src.sources.suricata_source | Распределение по типам: dns=70, alert=24, flow=9
+2026-12-17 22:48:18 | INFO    | src.analysis | Найдено кандидатов в угрозы: 3
+2026-12-17 22:48:18 | INFO    | __main__ | Анализ завершён: IP=9, кандидатов=3
+2026-12-17 22:48:34 | INFO    | src.analysis | Обогащён IP 185.220.101.1: threat_type=dns_flood+critical_alert+long_dns_name+correlated, risk_score=83.33, level=critical, cvss=None (significant=None)
+2026-12-17 22:48:50 | INFO    | src.analysis | Обогащён IP 192.168.1.77: threat_type=critical_alert+correlated, risk_score=2.22, level=low, cvss=None (significant=None)
+2026-12-17 22:48:51 | INFO    | src.analysis | Обогащён IP 192.168.1.66: threat_type=scanner+critical_alert, risk_score=15.56, level=low, cvss=None (significant=None)
+2026-12-17 22:48:51 | WARNING | src.response | КРИТИЧЕСКАЯ УГРОЗА: IP 185.220.101.1, score=83.33, тип=dns_flood+critical_alert+long_dns_name+correlated
+2026-12-17 22:48:51 | WARNING | src.response | Имитация блокировки IP 185.220.101.1 (score=83.33)
+2026-12-17 22:48:51 | INFO    | src.response | Telegram: уведомление успешно отправлено
+2026-12-17 22:48:51 | INFO    | src.response | Низкий риск: IP 192.168.1.77, score=2.22 — событие зафиксировано
+2026-12-17 22:48:51 | INFO    | src.response | Низкий риск: IP 192.168.1.66, score=15.56 — событие зафиксировано
+2026-12-17 22:48:51 | INFO    | src.report | Отчёт сохранён: reports\report.json (записей: 3)
+2026-12-17 22:48:52 | INFO    | src.report | График сохранён: reports\top_ips.png
+2026-12-17 22:48:52 | INFO    | src.report | График сохранён: reports\risk_levels.png
+2026-12-17 22:48:52 | INFO    | __main__ | Итог: угроз=3, отчёт=reports\report.json, графиков=2
+2026-12-17 22:49:55 | INFO    | __main__ | Запуск threat-monitor
+2026-12-17 22:49:55 | INFO    | __main__ | Конфиг: config/config.yaml
+2026-12-17 22:49:55 | INFO    | __main__ | Логи Suricata: data/suricata/eve.json
+2026-12-17 22:49:55 | INFO    | __main__ | Порог CVSS: 7.0
+2026-12-17 22:49:55 | INFO    | __main__ | Mock-режим внешних интеграций: True
+2026-12-17 22:49:55 | INFO    | src.sources.suricata_source | Прочитано data/suricata/eve.json: строк 103, событий 103, пропущено 0
+2026-12-17 22:49:55 | INFO    | src.sources.suricata_source | Распределение по типам: dns=70, alert=24, flow=9
+2026-12-17 22:49:55 | INFO    | src.analysis | Найдено кандидатов в угрозы: 3
+2026-12-17 22:49:55 | INFO    | __main__ | Анализ завершён: IP=9, кандидатов=3
+2026-12-17 22:49:55 | INFO    | src.analysis | Обогащён IP 192.168.1.66: threat_type=scanner+critical_alert, risk_score=75.56, level=critical, cvss=6.6 (significant=False)
+2026-12-17 22:49:55 | INFO    | src.analysis | Обогащён IP 185.220.101.1: threat_type=dns_flood+critical_alert+long_dns_name+correlated, risk_score=60.80, level=high, cvss=9.7 (significant=True)
+2026-12-17 22:49:55 | INFO    | src.analysis | Обогащён IP 192.168.1.77: threat_type=critical_alert+correlated, risk_score=68.13, level=high, cvss=9.7 (significant=True)
+2026-12-17 22:49:55 | WARNING | src.response | КРИТИЧЕСКАЯ УГРОЗА: IP 192.168.1.66, score=75.56, тип=scanner+critical_alert
+2026-12-17 22:49:55 | WARNING | src.response | Имитация блокировки IP 192.168.1.66 (score=75.56)
+2026-12-17 22:49:55 | WARNING | src.response | ВЫСОКАЯ УГРОЗА: IP 185.220.101.1, score=60.80, тип=dns_flood+critical_alert+long_dns_name+correlated
+2026-12-17 22:49:55 | WARNING | src.response | ВЫСОКАЯ УГРОЗА: IP 192.168.1.77, score=68.13, тип=critical_alert+correlated
+2026-12-17 22:49:55 | INFO    | src.report | Отчёт сохранён: reports\report.json (записей: 3)
+2026-12-17 22:49:55 | INFO    | src.report | График сохранён: reports\top_ips.png
+2026-12-17 22:49:55 | INFO    | src.report | График сохранён: reports\risk_levels.png
+2026-12-17 22:49:55 | INFO    | __main__ | Итог: угроз=3, отчёт=reports\report.json, графиков=2
