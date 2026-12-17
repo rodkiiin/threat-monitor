@@ -11,17 +11,18 @@
 Не знает специфики конкретных API и их бизнес-логики.
 """
 
+from __future__ import annotations
 import logging
 import math
 import time
-from typing import Any, Callable, Optional
+from typing import Any, Callable, Dict, Optional
 
 import requests
 
 
 logger = logging.getLogger(__name__)
 
-HttpResult = dict[str, Any]
+HttpResult = Dict[str, Any]
 
 # Потолок для паузы по Retry-After.
 # Если сервер просит ждать больше — ждём не больше этого,

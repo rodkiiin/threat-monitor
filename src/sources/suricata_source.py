@@ -12,6 +12,7 @@ JSON-объект. Один объект = одно событие (dns, alert, 
 не приводит к аварийному завершению: пишем ERROR/WARNING в лог
 и возвращаем пустой список.
 """
+from __future__ import annotations
 import json
 import logging
 from typing import Any

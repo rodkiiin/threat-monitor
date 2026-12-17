@@ -15,6 +15,7 @@ blocked и tg_sent отдельно показывают фактический 
 HTTP 200 с {"ok": false} не считается успешной отправкой.
 """
 
+from __future__ import annotations
 import logging
 import math
 from typing import Any, Optional

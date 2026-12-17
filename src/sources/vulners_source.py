@@ -21,6 +21,7 @@ HTTP-транспорт и обработка ошибок делегирова�
 - search_status различает состояние поиска.
 """
 
+from __future__ import annotations
 import hashlib
 import logging
 import math

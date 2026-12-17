@@ -13,6 +13,7 @@
 вызовами (через virustotal_source и vulners_source).
 """
 
+from __future__ import annotations
 import logging
 import math
 import time

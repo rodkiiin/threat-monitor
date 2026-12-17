@@ -13,6 +13,7 @@
   чтобы их можно было отличить от реальных проверок.
 """
 
+from __future__ import annotations
 import hashlib
 import ipaddress
 import logging
